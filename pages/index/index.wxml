@@ -1,0 +1,68 @@
+<view class="page">
+  <view class="hud">
+    <view class="metric">
+      <text class="metric-label">得分</text>
+      <text class="metric-value">{{score}}</text>
+    </view>
+    <view class="metric">
+      <text class="metric-label">时间</text>
+      <text class="metric-value">{{timeLeft}}s</text>
+    </view>
+    <view class="metric">
+      <text class="metric-label">最高</text>
+      <text class="metric-value">{{bestScore}}</text>
+    </view>
+  </view>
+
+  <view class="combo-row">
+    <text class="combo-text">连击 {{combo}}</text>
+    <view class="combo-track">
+      <view class="combo-fill" style="width: {{comboPercent}}%;"></view>
+    </view>
+  </view>
+
+  <view class="arena" bindtap="handleArenaTap">
+    <view
+      wx:for="{{distractors}}"
+      wx:key="id"
+      class="distractor distractor-{{item.type}}"
+      style="left: {{item.x}}%; top: {{item.y}}%; width: {{item.size}}rpx; height: {{item.size}}rpx; transform: translate(-50%, -50%) rotate({{item.rotate}}deg);"
+      catchtap="handleDistractorTap"
+    >
+      <text wx:if="{{item.icon}}" class="distractor-icon">{{item.icon}}</text>
+    </view>
+
+    <view
+      wx:if="{{gameState !== 'idle'}}"
+      class="star {{hitFlash ? 'star-hit' : ''}}"
+      style="left: {{star.x}}%; top: {{star.y}}%; width: {{star.size}}rpx; height: {{star.size}}rpx;"
+      catchtap="handleStarTap"
+    >
+      <text class="star-core">★</text>
+    </view>
+
+    <view wx:if="{{gameState === 'idle'}}" class="overlay">
+      <text class="title">找星星</text>
+      <text class="subtitle">在干扰物中找出星星，30 秒内拿到更高分</text>
+      <button class="primary-button" bindtap="startGame">开始游戏</button>
+    </view>
+
+    <view wx:if="{{gameState === 'over'}}" class="overlay">
+      <text class="title">本局 {{score}} 分</text>
+      <text class="subtitle">最高分 {{bestScore}}</text>
+      <button class="primary-button" bindtap="startGame">再玩一次</button>
+    </view>
+  </view>
+
+  <view class="controls">
+    <button class="ghost-button" bindtap="togglePause" disabled="{{gameState === 'idle' || gameState === 'over'}}">
+      <text wx:if="{{gameState === 'paused'}}">继续</text>
+      <text wx:else>暂停</text>
+    </button>
+    <button class="ghost-button" bindtap="startGame">重开</button>
+  </view>
+
+  <view class="tip-row">
+    <text class="tip">点错会断连击并减少 1 秒</text>
+  </view>
+</view>

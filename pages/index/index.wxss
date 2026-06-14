@@ -1,0 +1,230 @@
+.page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 32rpx 28rpx 40rpx;
+  background: linear-gradient(180deg, #f6fbff 0%, #eef8f5 52%, #fff7e8 100%);
+  color: #19324a;
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx;
+}
+
+.metric {
+  min-height: 116rpx;
+  padding: 18rpx 16rpx;
+  border: 1rpx solid rgba(75, 112, 138, 0.18);
+  border-radius: 8rpx;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 10rpx 26rpx rgba(74, 108, 128, 0.08);
+}
+
+.metric-label {
+  display: block;
+  color: #60768c;
+  font-size: 24rpx;
+  line-height: 32rpx;
+}
+
+.metric-value {
+  display: block;
+  margin-top: 8rpx;
+  color: #19324a;
+  font-size: 44rpx;
+  font-weight: 700;
+  line-height: 52rpx;
+}
+
+.combo-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin: 28rpx 0 20rpx;
+}
+
+.combo-text {
+  width: 132rpx;
+  color: #426071;
+  font-size: 26rpx;
+  line-height: 34rpx;
+}
+
+.combo-track {
+  flex: 1;
+  height: 16rpx;
+  overflow: hidden;
+  border-radius: 999rpx;
+  background: rgba(77, 112, 132, 0.14);
+}
+
+.combo-fill {
+  height: 100%;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, #2dd4bf, #fbbf24, #fb7185);
+  transition: width 160ms ease;
+}
+
+.arena {
+  position: relative;
+  height: 760rpx;
+  overflow: hidden;
+  border: 1rpx solid rgba(75, 112, 138, 0.18);
+  border-radius: 8rpx;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.64) 1rpx, transparent 1rpx),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.64) 1rpx, transparent 1rpx),
+    radial-gradient(circle at 16% 20%, rgba(251, 191, 36, 0.18), transparent 24%),
+    radial-gradient(circle at 82% 68%, rgba(45, 212, 191, 0.16), transparent 26%),
+    #eaf6ff;
+  background-size: 48rpx 48rpx, 48rpx 48rpx, auto, auto, auto;
+  box-shadow: inset 0 0 0 2rpx rgba(255, 255, 255, 0.5), 0 18rpx 36rpx rgba(75, 112, 138, 0.12);
+}
+
+.star {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(250, 204, 21, 0.18);
+  box-shadow: 0 0 34rpx rgba(250, 204, 21, 0.42);
+}
+
+.star-core {
+  color: #f59e0b;
+  font-size: 72rpx;
+  line-height: 1;
+  text-shadow: 0 4rpx 16rpx rgba(250, 204, 21, 0.45);
+}
+
+.star-hit {
+  animation: pop 150ms ease-out;
+}
+
+@keyframes pop {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.22);
+  }
+}
+
+.distractor {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  opacity: 0.94;
+  box-shadow: 0 8rpx 18rpx rgba(72, 91, 112, 0.12);
+}
+
+.distractor-ring {
+  border: 10rpx solid #93c5fd;
+  background: rgba(219, 234, 254, 0.52);
+}
+
+.distractor-dot {
+  background: #f9a8d4;
+}
+
+.distractor-diamond {
+  border-radius: 8rpx;
+  background: #a7f3d0;
+}
+
+.distractor-moon {
+  background: #c4b5fd;
+}
+
+.distractor-tile {
+  border-radius: 8rpx;
+  background: #fed7aa;
+}
+
+.distractor-icon {
+  color: rgba(25, 50, 74, 0.52);
+  font-size: 44rpx;
+  line-height: 1;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  background: rgba(255, 255, 255, 0.78);
+  text-align: center;
+}
+
+.title {
+  color: #19324a;
+  font-size: 64rpx;
+  font-weight: 800;
+  line-height: 78rpx;
+}
+
+.subtitle {
+  margin-top: 14rpx;
+  color: #526b7f;
+  font-size: 30rpx;
+  line-height: 42rpx;
+}
+
+.primary-button,
+.ghost-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: 8rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.primary-button {
+  width: 260rpx;
+  margin-top: 36rpx;
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 12rpx 24rpx rgba(37, 99, 235, 0.22);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18rpx;
+  margin-top: 22rpx;
+}
+
+.ghost-button {
+  border: 1rpx solid rgba(75, 112, 138, 0.2);
+  background: rgba(255, 255, 255, 0.72);
+  color: #19324a;
+}
+
+.ghost-button[disabled] {
+  color: rgba(25, 50, 74, 0.38);
+  background: rgba(255, 255, 255, 0.46);
+}
+
+.tip-row {
+  margin-top: 18rpx;
+  text-align: center;
+}
+
+.tip {
+  color: #60768c;
+  font-size: 24rpx;
+  line-height: 34rpx;
+}
